@@ -168,7 +168,7 @@ class PendulumViewer(Viewer[State]):
             Args:
                 sim_df
                     - pd.DataFrame with required input columns and a time index '$$t$$'.
-                    - input columns must include at least ['$$\theta_{n_}$$'] + ['$$x_c$$, '$$\ddot{x_c}$$']
+                    - input columns must include at least ['$$\theta_{n_}$$'] + ['$$x_c$$, '$$\\ddot{x_c}$$']
                 frame_freq
                     - Default:0.02, #
                     - frame_freq in s;
@@ -243,7 +243,7 @@ class PendulumViewer(Viewer[State]):
             Args:
               sim_df:
                 - pd.DataFrame with specific input columns and a time index '$$t$$'.
-                - input columns must include at least ['$$\theta_{n_}$$'] + ['$$x_c$$, '$$\ddot{x_c}$$']
+                - input columns must include at least ['$$\theta_{n_}$$'] + ['$$x_c$$, '$$\\ddot{x_c}$$']
               shown_traces:
                 - A list of booleans to toggle the visibility of each trace.
                 - The list has to contain n bools like [True, False, False, False] for n=4.

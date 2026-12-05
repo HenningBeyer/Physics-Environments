@@ -15,7 +15,7 @@ class CartPendulumPhysicsConstants(ParamsBaseMixin):
                                                      mu   = n*[0.015])
 
         Parameter Definition:
-            n    : int          = 2             --> number of rods; core parameter; IMPORTANT: One has to specify the last 5 params [l,r,m,\mu,I] with lists of length n!
+            n    : int          = 2             --> number of rods; core parameter; IMPORTANT: One has to specify the last 5 params [l,r,m,\\mu,I] with lists of length n!
             g    : float        = 9.81          --> g constant
             l    : List[float]  = n*[0.300])    --> rod lengths
             r    : List[float]  = n*[0.200])    --> center-of-mass distances per rod; only used if 'env_type': 'compound pendulum', else set to values of r to l for 'inverted pendulum'
