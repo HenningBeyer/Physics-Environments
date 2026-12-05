@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "Physics-Environments: JAX/Jumanji n-Rod Cart-Pendulum RL Environment"
+message: "If you use this software in your research, please cite it using the metadata below."
+type: software
+authors:
+  - given-names: Henning
+    family-names: Beyer
+repository-code: "https://github.com/HenningBeyer/Physics-Environments"
+license: MIT
+version: "1.0.0-dev"
+keywords:
+  - reinforcement-learning
+  - jax
+  - jumanji
+  - physics-simulation
+  - cart-pendulum

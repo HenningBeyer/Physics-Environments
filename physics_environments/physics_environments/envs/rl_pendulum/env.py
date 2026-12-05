@@ -248,5 +248,5 @@ class RLCartPendulumEnvironment(Environment[State, specs.MultiDiscreteArray, Obs
                 dtype=jnp.float32,
             )
 
-    def __repr__(self):
-        return self.__doc__
+    def __repr__(self) -> str:
+        return self.__doc__ or ""

@@ -26,7 +26,7 @@ class CartPendulumVisualizationMixin():
         This code can be used in conjunction with a Jupyter Notebook or a Panel UI.
     """
 
-    def math_summary(self):
+    def math_summary(self) -> None:
         # unpacking self.math
         ## placing all naming dependencies here:
         str2func  = self.math['str_to_func']
@@ -607,7 +607,7 @@ class CartPendulumVisualizationMixin():
         ax.add_patch(rectangle)
 
 
-        def update_fig(frame_num): # animation function: this is called sequentially when using animation.FuncAnimation()
+        def update_fig(frame_num: int): # animation function: this is called sequentially when using animation.FuncAnimation()
             """ This function is called n times (n = frames) to pick and visualize m data
                 samples (m = interval) for each second.
             """

@@ -68,6 +68,6 @@ class CartPendulumPhysicsEnvironmentParams(ParamsBaseMixin):
     save_after_init   : bool = False                                        # Wheter to automatically save the symbolic derivations as .pkl objects; these can take very long to calculate
     save_filename     : str  = None                                         # use a custom filename or a default like 'env_n4_inverted_pendulum_obj.pkl'
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if self.save_filename is None:
             self.save_filename = f"env{self.constants.n}n_{self.env_type}_obj.pkl"
