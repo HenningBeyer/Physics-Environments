@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "physics-environments"
+version = "1.0.0.dev0"
+description = "JAX/Jumanji-compatible n-rod cart-pendulum physics environment for reinforcement learning."
+readme = "../README.md"
+license = { file = "../LICENSE" }
+requires-python = ">=3.9"
+dependencies = [
+    "chex",
+    "diffrax",
+    "dill",
+    "jax",
+    "jumanji",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "plotly",
+    "scipy",
+    "sympy",
+    "typing-extensions",
+]
+
+[project.urls]
+Repository = "https://github.com/HenningBeyer/Physics-Environments"
+Issues = "https://github.com/HenningBeyer/Physics-Environments/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["physics_environments*"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 120
+extend-exclude = ["**/robotic_eq_solutions.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "W"]
+ignore = ["E501"]

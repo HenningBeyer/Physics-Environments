@@ -5,7 +5,7 @@ from matplotlib import pyplot as plt
 import plotly.graph_objs as go
 import pandas as pd
 from IPython.display import HTML
-from typing import Dict, List
+from typing import Any, Dict, List, Optional
 
 from physics_environments.envs.rl_pendulum.cart_pendulum_math  import CartPendulumPhysicsEnvironment
 from physics_environments.envs.rl_pendulum.types               import Observation, State, Constants, StateUtils, ObservationUtils
@@ -64,10 +64,9 @@ class PendulumViewer(Viewer[State]):
 
     def plot_episode_data_matplotlib(self,
                                      df            : pd.DataFrame,
-                                     col_names     : List[str]     = None,
-                                     save_fig      : bool          = False,
-                                     save_params   : dict          = {'save_filename' : 'matplotlib_plot.png', # or 'matplotlib_plot.svg'
-                                                                      'dpi'           : 250}
+                                     col_names     : Optional[List[str]]      = None,
+                                     save_fig      : bool                     = False,
+                                     save_params   : Optional[Dict[str, Any]] = None
                                      ) -> None:
         """ Plots the observation features (or any other data) for an episode.
             Plots are also plotted in a more scientific style, using this function.
@@ -81,6 +80,9 @@ class PendulumViewer(Viewer[State]):
                                       'dpi'            : 250}                  # used for .png
 
         """
+        if save_params is None:
+            save_params = {'save_filename' : 'matplotlib_plot.png', # or 'matplotlib_plot.svg'
+                           'dpi'           : 250}
         if col_names is None:
             col_names = df.columns # if no columns specified, plot the entire Dataframe.
 
@@ -97,12 +99,9 @@ class PendulumViewer(Viewer[State]):
 
     def plot_episode_data_plotly(self,
                                  df             : pd.DataFrame,
-                                 col_names      : List[str] = None,
-                                 save_fig       : bool      = False,
-                                 save_params    : dict      = {'save_filename'  : 'plotly_plot.html', # or plotly_plot.png, or plotly_plot.svg
-                                                               'height'         : None,               # in pixels; only used for .png, and .svg
-                                                               'width'          : None,               # in pixels; only used for .png, and .svg
-                                                               'scale'          : 1.0}                # in pixels; only used for .png, and .svg
+                                 col_names      : Optional[List[str]]      = None,
+                                 save_fig       : bool                     = False,
+                                 save_params    : Optional[Dict[str, Any]] = None
                                  ) -> None:
         """ Plots the observation features (or any other data) for an episode.
 
@@ -119,6 +118,11 @@ class PendulumViewer(Viewer[State]):
                                       'width'          : None,               # in pixels; only used for .png, and .svg
                                       'scale'          : 1.0}                # in pixels; only used for .png, and .svg
         """
+        if save_params is None:
+            save_params = {'save_filename'  : 'plotly_plot.html', # or plotly_plot.png, or plotly_plot.svg
+                           'height'         : None,               # in pixels; only used for .png, and .svg
+                           'width'          : None,               # in pixels; only used for .png, and .svg
+                           'scale'          : 1.0}                # in pixels; only used for .png, and .svg
         if col_names is None:
             col_names = df.columns # if no columns specified, plot the entire Dataframe.
 
@@ -154,10 +158,7 @@ class PendulumViewer(Viewer[State]):
                                trace_len            : int            = 300,
                                save_anim            : bool           = False,
                                render_animation     : bool           = True,
-                               save_params          : dict           = {'save_filename'  : 'plotly_animation.html', # or 'plotly_animation.mp4'
-                                                                        'height'         : None,                    # in pixels; only used for .mp4
-                                                                        'width'          : None,                    # in pixels; only used for .mp4
-                                                                        'scale'          : 1.0},                    # in pixels; only used for .mp4
+                               save_params          : Optional[Dict[str, Any]] = None,
                                ) -> None:
 
         """ Returns an interactive Plotly animation to render it in a notebook. Plotly can render significantly faster than matplotlib, and looks better.
@@ -168,7 +169,7 @@ class PendulumViewer(Viewer[State]):
             Args:
                 sim_df
                     - pd.DataFrame with required input columns and a time index '$$t$$'.
-                    - input columns must include at least ['$$\theta_{n_}$$'] + ['$$x_c$$, '$$\ddot{x_c}$$']
+                    - input columns must include at least ['$$\theta_{n_}$$'] + ['$$x_c$$, '$$\\ddot{x_c}$$']
                 frame_freq
                     - Default:0.02, #
                     - frame_freq in s;
@@ -199,6 +200,12 @@ class PendulumViewer(Viewer[State]):
                     - save_filename can specify the save location, file-type and file-name
                     - height, width, and scale correspond to the png image sizes, used to render the .mp4 animation
         """
+
+        if save_params is None:
+            save_params = {'save_filename'  : 'plotly_animation.html', # or 'plotly_animation.mp4'
+                           'height'         : None,                    # in pixels; only used for .mp4
+                           'width'          : None,                    # in pixels; only used for .mp4
+                           'scale'          : 1.0}                     # in pixels; only used for .mp4
 
         plotly_fig =  self.physics_env.get_pendulum_animation_fig_plotly(sim_df     = sim_df,
                                                                          frame_freq = 0.02,
@@ -232,8 +239,7 @@ class PendulumViewer(Viewer[State]):
                                    show_cart_acc_vector : bool = True,
                                    save_anim            : bool = False,
                                    render_animation     : bool = True,
-                                   save_params          : dict = {'save_filename' : 'matplotlib_animation.gif', # or 'matplotlib_animation.mp4'
-                                                                  'dpi'           : 250},
+                                   save_params          : Optional[Dict[str, Any]] = None,
                                    ) -> None:
         """ Renders a matplotlib animation in a notebook. Matplotlib can take 2-3 mins to render one animation, because mpl_anim.to_jshtml() takes that long.
             Additionally, if save_anim == True, the animation is saved upon calling this function.
@@ -243,7 +249,7 @@ class PendulumViewer(Viewer[State]):
             Args:
               sim_df:
                 - pd.DataFrame with specific input columns and a time index '$$t$$'.
-                - input columns must include at least ['$$\theta_{n_}$$'] + ['$$x_c$$, '$$\ddot{x_c}$$']
+                - input columns must include at least ['$$\theta_{n_}$$'] + ['$$x_c$$, '$$\\ddot{x_c}$$']
               shown_traces:
                 - A list of booleans to toggle the visibility of each trace.
                 - The list has to contain n bools like [True, False, False, False] for n=4.
@@ -269,6 +275,10 @@ class PendulumViewer(Viewer[State]):
                 - Default value:    dict = {'save_filename' : 'matplotlib_animation.gif',    # or 'matplotlib_animation.mp4'
                                             'dpi'           : 250},
         """
+
+        if save_params is None:
+            save_params = {'save_filename' : 'matplotlib_animation.gif', # or 'matplotlib_animation.mp4'
+                           'dpi'           : 250}
 
         mpl_anim = self.physics_env.animate_simulation_data(sim_df               = sim_df,
                                                             shown_traces         = shown_traces,
@@ -323,13 +333,13 @@ class PendulumViewer(Viewer[State]):
 
 
     # Defining the mandatory abstract methods of Viewer
-    def close(self):
-        plt.close
+    def close(self) -> None:
+        plt.close()
 
-    def animate(self):
+    def animate(self) -> None:
         raise NotImplementedError('Refer to the alternative animation functions of the viewer instead!')
 
-    def render(self):
+    def render(self) -> None:
         raise NotImplementedError('Refer to the alternative render functions of the viewer instead!')
 
 

@@ -161,8 +161,8 @@ class StateUtils:
                 {'$$t$$'            : np.array([ 0.23, ..., -4.21]),
                  'step_count'       : np.array([ 1.21, ..., -1.41]),
                   ...
-                 fr'$$\dot{x_c}$$'  : np.array([ 0.20, ..., +2.21]),
-                 fr'$$\ddot{x_c}$$' : np.array([-0.03, ..., +3.33])}
+                 fr'$$\\dot{x_c}$$'  : np.array([ 0.20, ..., +2.21]),
+                 fr'$$\\ddot{x_c}$$' : np.array([-0.03, ..., +3.33])}
                  for n = 4
         """  # noqa: W605
 

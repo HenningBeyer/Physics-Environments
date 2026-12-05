@@ -26,7 +26,7 @@ class CartPendulumVisualizationMixin():
         This code can be used in conjunction with a Jupyter Notebook or a Panel UI.
     """
 
-    def math_summary(self):
+    def math_summary(self) -> None:
         # unpacking self.math
         ## placing all naming dependencies here:
         str2func  = self.math['str_to_func']
@@ -116,7 +116,7 @@ class CartPendulumVisualizationMixin():
                      <h4> Robotic Cart-Pendulum Dynamics </h3> \
                      <br> \
                      <blockquote> \
-                        $M(q)\ddot{{q}} + C(q, \dot{{q}})\dot{{q}} + g(q) + D\dot{{q}} - b(q)\ddot{{x_c}} = 0$ <br><br> \
+                        $M(q)\\ddot{{q}} + C(q, \\dot{{q}})\\dot{{q}} + g(q) + D\\dot{{q}} - b(q)\\ddot{{x_c}} = 0$ <br><br> \
                         ${M_string}$ <br><br> \
                         ${Lode_diff_string}$ <br><br> \
                         ${C_string}$ <br><br> \
@@ -144,7 +144,7 @@ class CartPendulumVisualizationMixin():
             Plotly is way faster in rendering animations in the notebook than matplotlib, and it is easily usable with Panel as animation too.
 
             sim_df:
-                - a dataframe with at least the columns '$$x_c$$', r'$$\ddot{x_c}$$', and fr"$$\theta_{{{n_}}}$$" for all n_ in self.n_range
+                - a dataframe with at least the columns '$$x_c$$', r'$$\\ddot{x_c}$$', and fr"$$\theta_{{{n_}}}$$" for all n_ in self.n_range
             frame_freq = 0.02:
                 - The rendering quality is specified in 1/fps or the sampling frequency to sample from the DataFrame time series.
                 - recommended: 1/50 = 0.02 for best quality, 1/32 = 0.03125 (32 fps) for clear animations; 24 ≈ 0.0415 for faster animations
@@ -446,7 +446,7 @@ class CartPendulumVisualizationMixin():
             Args:
               sim_df:
                 - pd.DataFrame with specific input columns and a time index '$$t$$'.
-                - input columns must include at least ['$$x_c$$, '$$\ddot{x_c}$$'] and also should contain ['$$\theta_{n_}$$']
+                - input columns must include at least ['$$x_c$$, '$$\\ddot{x_c}$$'] and also should contain ['$$\theta_{n_}$$']
                     - If [fr"$$p_{{x_{n_}}}^{{r}}$$"] + [fr"$$p_{{y_{n_}}}^{{r}}$$"] should not be present already, they will be calculated. (this will need ['$$\theta_{n_}$$'] columns to be present)
                     - Else ['$$\theta_{n_}$$'] would be optional
               shown_traces:
@@ -607,7 +607,7 @@ class CartPendulumVisualizationMixin():
         ax.add_patch(rectangle)
 
 
-        def update_fig(frame_num): # animation function: this is called sequentially when using animation.FuncAnimation()
+        def update_fig(frame_num: int): # animation function: this is called sequentially when using animation.FuncAnimation()
             """ This function is called n times (n = frames) to pick and visualize m data
                 samples (m = interval) for each second.
             """

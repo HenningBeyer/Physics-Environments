@@ -15,7 +15,7 @@ class CartPendulumPhysicsConstants(ParamsBaseMixin):
                                                      mu   = n*[0.015])
 
         Parameter Definition:
-            n    : int          = 2             --> number of rods; core parameter; IMPORTANT: One has to specify the last 5 params [l,r,m,\mu,I] with lists of length n!
+            n    : int          = 2             --> number of rods; core parameter; IMPORTANT: One has to specify the last 5 params [l,r,m,\\mu,I] with lists of length n!
             g    : float        = 9.81          --> g constant
             l    : List[float]  = n*[0.300])    --> rod lengths
             r    : List[float]  = n*[0.200])    --> center-of-mass distances per rod; only used if 'env_type': 'compound pendulum', else set to values of r to l for 'inverted pendulum'
@@ -68,6 +68,6 @@ class CartPendulumPhysicsEnvironmentParams(ParamsBaseMixin):
     save_after_init   : bool = False                                        # Wheter to automatically save the symbolic derivations as .pkl objects; these can take very long to calculate
     save_filename     : str  = None                                         # use a custom filename or a default like 'env_n4_inverted_pendulum_obj.pkl'
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if self.save_filename is None:
             self.save_filename = f"env{self.constants.n}n_{self.env_type}_obj.pkl"
