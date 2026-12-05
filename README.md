@@ -1,5 +1,10 @@
 # Physics-Environments
 
+[![Smoke Tests](https://github.com/HenningBeyer/Physics-Environments/actions/workflows/smoke.yml/badge.svg)](https://github.com/HenningBeyer/Physics-Environments/actions/workflows/smoke.yml)
+[![License: MIT](https://img.shields.io/github/license/HenningBeyer/Physics-Environments?style=flat)](LICENSE)
+![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?style=flat&logo=python&logoColor=white)
+![JAX / Jumanji](https://img.shields.io/badge/JAX-Jumanji-00A67E?style=flat)
+
 A JAX-accelerated, [Jumanji](https://github.com/instadeepai/jumanji)-compatible *n*-rod cart-pendulum reinforcement learning environment, paired with custom [Stoix](https://github.com/EdanToledo/Stoix) environment configurations (`cart_1_pendulum` through `cart_6_pendulum`) and training/benchmark notebooks.
 
 This repository is the JAX/Jumanji successor to [`RL_Pendulum_Physics_Environment`](https://github.com/HenningBeyer/RL_Pendulum_Physics_Environment).
