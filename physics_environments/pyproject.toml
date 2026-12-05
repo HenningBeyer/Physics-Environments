@@ -7,6 +7,7 @@ name = "physics-environments"
 version = "1.0.0.dev0"
 description = "JAX/Jumanji-compatible n-rod cart-pendulum physics environment for reinforcement learning."
 readme = "../README.md"
+license = { file = "../LICENSE" }
 requires-python = ">=3.9"
 dependencies = [
     "chex",
@@ -22,6 +23,10 @@ dependencies = [
     "sympy",
     "typing-extensions",
 ]
+
+[project.urls]
+Repository = "https://github.com/HenningBeyer/Physics-Environments"
+Issues = "https://github.com/HenningBeyer/Physics-Environments/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]

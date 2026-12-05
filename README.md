@@ -54,6 +54,7 @@ env = jumanji.make("cart_n_pendulum-v1")
 
 To train with Stoix, use the Hydra environment configs in `Stoix/stoix/configs/env/jumanji/cart_{1..6}_pendulum.yaml` (see `physics_environments/experiments/` for complete notebook runs).
 
-## Third-Party Attribution & Licensing
+## License & Third-Party Attribution
 
-- `Stoix/` is adapted from [EdanToledo/Stoix](https://github.com/EdanToledo/Stoix) under the Apache License 2.0 (see [`Stoix/LICENSE`](Stoix/LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the list of custom Hydra config additions).
+- Original environment code under `physics_environments/` is licensed under the **MIT License** (see [`LICENSE`](LICENSE)).
+- `Stoix/` is adapted from [EdanToledo/Stoix](https://github.com/EdanToledo/Stoix) under the **Apache License 2.0** (see [`Stoix/LICENSE`](Stoix/LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the list of custom Hydra config additions).
